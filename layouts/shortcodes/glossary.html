@@ -1,3 +1,10 @@
-{{ $glossary := $.Site.Params.glossaryData | unmarshal }}
-{{ $glossaryInput := .Get 0 }}
-{{- if $glossaryInput -}}<span class="glossary-term">{{ index $glossary $glossaryInput }}</span>{{- end -}}
+{{- $glossary := $.Site.Params.glossaryData | unmarshal -}}
+{{- $glossaryInput := .Get 0 -}}
+{{- if $glossaryInput -}}
+{{- $value := index $glossary $glossaryInput -}}
+{{- if hasPrefix (printf "%v" $value) "http" -}}
+{{- $value -}}
+{{- else }}
+<span class="glossary-term">{{ $value }}</span>
+{{- end -}}
+{{- end -}}
