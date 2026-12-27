@@ -1,13 +1,11 @@
 {{- $glossary := $.Site.Params.glossaryData | unmarshal -}}
 {{- $glossaryInput := .Get 0 -}}
-{{- if eq $glossaryInput "humour" -}}
-<pre><h4>ITS.A.JOKE.PEOPLE</h4>
-Originally Posted On Humor.Philpin.com - a now defunct site. I moved the content here for posterity.
-The date of this post is the date that it was originally published on that site.</pre>
-{{- else if $glossaryInput -}}
+{{- if $glossaryInput -}}
 {{- $value := index $glossary $glossaryInput -}}
 {{- if hasPrefix (printf "%v" $value) "http" -}}
 {{- $value -}}
+{{- else if hasPrefix (printf "%v" $value) "<" -}}
+{{- $value | safeHTML -}}
 {{- else }}
 <span class="glossary-term">{{ $value }}</span>
 {{- end -}}
