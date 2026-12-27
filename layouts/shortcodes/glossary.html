@@ -4,6 +4,8 @@
 {{- $value := index $glossary $glossaryInput -}}
 {{- if hasPrefix (printf "%v" $value) "http" -}}
 {{- $value -}}
+{{- else if hasPrefix (printf "%v" $value) "<" -}}
+{{- $value | safeHTML -}}
 {{- else }}
 <span class="glossary-term">{{ $value }}</span>
 {{- end -}}
